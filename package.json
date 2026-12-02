@@ -1,0 +1,15 @@
+{
+  "name": "sussurro",
+  "version": "1.0.0",
+  "description": "Mande mensagens entre aparelhos usando só o som: modem acústico MFSK com correção de erros Reed–Solomon, no navegador. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "wav": "node scripts/make-wav.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["data-over-sound", "modem", "mfsk", "reed-solomon", "web-audio", "dsp"]
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sussurro — mande mensagens pelo som</title>
+  <meta name="description" content="Transfira mensagens entre aparelhos usando só o som. Sem internet, sem Bluetooth, sem pareamento. Um modem acústico com correção de erros, direto no navegador." />
+  <meta name="theme-color" content="#07060d" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="hero">
+    <img src="icon.svg" alt="" width="56" height="56" class="logo" />
+    <h1>Sussurro</h1>
+    <p>Mande mensagens de um aparelho para outro <strong>usando só o som</strong>.<br />
+      Sem internet. Sem Bluetooth. Sem pareamento.</p>
+    <div class="how-to">
+      <span><b>1</b> Abra esta página em dois aparelhos</span>
+      <span><b>2</b> Num deles, toque em <em>Ouvir</em></span>
+      <span><b>3</b> No outro, escreva e toque em <em>Sussurrar</em></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="send" role="tab">📤 Enviar</button>
+    <button class="tab" data-tab="listen" role="tab">📥 Ouvir</button>
+  </nav>
+
+  <main class="grid">
+    <!-- ENVIAR -->
+    <section class="card send" data-panel="send">
+      <h2>📤 Enviar</h2>
+      <div class="textarea-wrap">
+        <textarea id="message" maxlength="400" rows="4" placeholder="Escreva uma mensagem, um link, uma senha de Wi-Fi…">Olá! Esta mensagem viajou pelo ar 🔊✨</textarea>
+        <span class="counter" id="counter"></span>
+      </div>
+      <div class="chips" id="quick">
+        <button data-text="Oi! 👋 Tudo bem?">👋 Oi</button>
+        <button data-text="https://github.com/GabrielDlara22">🔗 Link</button>
+        <button data-text="Wi-Fi: CasaDoGabriel · senha: s3nh4-sup3r-s3cr3t4">📶 Wi-Fi</button>
+        <button data-text="Pix: gabriel@exemplo.com 💸">💸 Pix</button>
+      </div>
+
+      <div class="modes" id="modes" role="radiogroup" aria-label="Modo de transmissão"></div>
+
+      <button class="big-btn" id="send">
+        <span class="btn-label">🔊 Sussurrar</span>
+        <span class="btn-sub" id="eta"></span>
+        <span class="btn-progress" id="send-progress"></span>
+      </button>
+      <p class="tip">💡 Volume do alto-falante no máximo, com os aparelhos a até ~1 m de distância.</p>
+    </section>
+
+    <!-- OUVIR -->
+    <section class="card listen" data-panel="listen">
+      <div class="listen-head">
+        <h2>📥 Ouvir</h2>
+        <label class="switch"><input type="checkbox" id="ultra" /> <span></span> ultrassom</label>
+      </div>
+
+      <div class="scope">
+        <canvas id="spectrogram" aria-label="Espectrograma ao vivo"></canvas>
+        <div class="scope-overlay" id="scope-overlay">
+          <button class="mic-btn" id="listen" aria-label="Começar a ouvir">
+            <span class="mic-icon">🎙️</span>
+            <span>Começar a ouvir</span>
+          </button>
+        </div>
+        <div class="scope-labels" id="scope-labels"></div>
+      </div>
+
+      <div class="status" id="status">
+        <span class="dot"></span><span id="status-text">Microfone desligado</span>
+        <button class="stop-listen" id="stop-listen" hidden>■ Parar de ouvir</button>
+        <div class="rx-progress" id="rx-progress" hidden><i></i></div>
+      </div>
+
+      <div class="inbox" id="inbox">
+        <p class="empty">As mensagens recebidas aparecem aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="card explain">
+    <details>
+      <summary>🔬 Como isso funciona?</summary>
+      <div class="explain-grid">
+        <div>
+          <h3>🎵 Bytes viram notas</h3>
+          <p>Cada byte vira <b>duas notas tocadas juntas</b>: uma, entre 16 frequências graves, carrega os 4 primeiros bits, e a outra, entre 16 agudas, carrega os 4 últimos. Isso se chama <b>MFSK</b> (modulação por chaveamento de múltiplas frequências).</p>
+        </div>
+        <div>
+          <h3>🥁 Sincronia</h3>
+          <p>Toda mensagem começa com um <b>preâmbulo</b> de 4 notas alternadas. O receptor procura esse padrão no áudio e descobre o compasso exato da mensagem, com precisão de milissegundos.</p>
+        </div>
+        <div>
+          <h3>👂 Ouvido digital</h3>
+          <p>O <b>algoritmo de Goertzel</b> mede a energia de cada uma das 32 frequências. A nota mais forte de cada grupo vence, e o ruído de fundo é descartado.</p>
+        </div>
+        <div>
+          <h3>🛡️ Correção de erros</h3>
+          <p>Bytes extras de <b>Reed–Solomon</b> (a mesma matemática de QR Codes, CDs e sondas da NASA) permitem <b>consertar bytes que chegaram errados</b> por causa de ruído, eco ou alguém falando perto.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    Feito com Web Audio API e JavaScript puro · nenhum dado sai do seu aparelho
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
